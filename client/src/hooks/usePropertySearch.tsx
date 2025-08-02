@@ -21,8 +21,17 @@ export function usePropertySearch({ filters, page, enabled = true }: UseProperty
   searchParams.set('page', page.toString());
   searchParams.set('limit', '12');
 
+  const queryUrl = `/api/properties/search?${searchParams.toString()}`;
+
   return useQuery<PropertySearchResponse>({
-    queryKey: ['/api/properties/search', searchParams.toString()],
+    queryKey: ['properties', searchParams.toString()],
+    queryFn: async () => {
+      const response = await fetch(queryUrl);
+      if (!response.ok) {
+        throw new Error('Failed to fetch properties');
+      }
+      return response.json();
+    },
     enabled,
   });
 }
