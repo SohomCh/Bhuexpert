@@ -26,9 +26,10 @@ Preferred communication style: Simple, everyday language.
 - **Development**: Hot module replacement with Vite integration for seamless development experience
 
 ### Database Schema
-- **Properties Table**: Stores property listings with location data (coordinates), pricing, features, and metadata
+- **Properties Table**: Stores realistic property listings with location data (coordinates), pricing, features, and high-quality images from Unsplash
 - **Nearby Amenities Table**: Caches location-based amenity data from Google Maps API with relationships to properties
 - **Data Types**: Uses JSONB for flexible storage of arrays (amenities, images) and location coordinates
+- **Sample Data**: Features 8 realistic properties from major developers like Prestige, Brigade, Sobha, Embassy, Godrej, Lodha, and Oberoi
 
 ### Authentication & Session Management
 - **Session Storage**: PostgreSQL-based session storage using connect-pg-simple
@@ -41,7 +42,8 @@ Preferred communication style: Simple, everyday language.
 
 ### API Integration
 - **Google Maps**: Places API for nearby amenity discovery and distance matrix calculations
-- **Error Handling**: Graceful degradation when external APIs are unavailable
+- **Interactive Maps**: Full Google Maps JavaScript API integration with property markers, amenity markers, and info windows
+- **Error Handling**: Graceful degradation when external APIs are unavailable with fallback to demo mode
 - **Rate Limiting**: Built-in caching to minimize API calls and costs
 
 ## External Dependencies
