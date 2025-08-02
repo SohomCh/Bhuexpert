@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { GoogleMap } from './GoogleMap';
+import { SimpleMap } from './SimpleMap';
 import { useNearbyAmenities } from '@/hooks/useNearbyAmenities';
 import { Property } from '@/types/property';
 
@@ -101,11 +101,10 @@ export function GoogleMapModal({ isOpen, onClose, properties = [] }: GoogleMapMo
 
           {/* Map Container */}
           <div className="flex-1">
-            <GoogleMap
+            <SimpleMap
               properties={properties}
               selectedProperty={selectedProperty}
               onPropertySelect={setSelectedProperty}
-              nearbyAmenities={nearbyData?.amenities}
               className="w-full"
               height="100%"
             />

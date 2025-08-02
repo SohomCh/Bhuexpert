@@ -3,7 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { AmenityList } from './AmenityList';
-import { GoogleMap } from './GoogleMap';
+import { SimpleMap } from './SimpleMap';
 import { Camera, MapPin, Bed, Bath, Square, Heart, Check } from 'lucide-react';
 import { Property } from '@/types/property';
 import { useNearbyAmenities } from '@/hooks/useNearbyAmenities';
@@ -170,10 +170,9 @@ export function PropertyModal({ property, isOpen, onClose }: PropertyModalProps)
               {/* Property Map */}
               <div className="mb-6">
                 <h3 className="font-semibold text-slate-800 mb-3">Location & Nearby Places</h3>
-                <GoogleMap
+                <SimpleMap
                   properties={[property]}
                   selectedProperty={property}
-                  nearbyAmenities={nearbyData?.amenities}
                   className="w-full"
                   height="300px"
                 />
