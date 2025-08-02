@@ -1,0 +1,1074 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BhuExpert - Real Estate Property Search Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 font-sans">
+    <!-- @COMPONENT: Header [main navigation and search bar] -->
+    <header class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-primary-600">BhuExpert</h1>
+                    </div>
+                </div>
+                
+                <!-- Quick Search Bar -->
+                <div class="hidden md:block flex-1 max-w-lg mx-8">
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            placeholder="Search by city, area, or property name..."
+                            data-bind="searchQuery"
+                            data-event="input:handleQuickSearch"
+                            class="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                        >
+                        <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button class="text-slate-600 hover:text-primary-600 transition-colors">
+                        <i class="fas fa-heart text-lg"></i>
+                    </button>
+                    <button class="text-slate-600 hover:text-primary-600 transition-colors">
+                        <i class="fas fa-user-circle text-lg"></i>
+                    </button>
+                    <button class="md:hidden text-slate-600">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex flex-col lg:flex-row gap-6">
+            
+            <!-- @COMPONENT: SearchFilters [property search form with filters] -->
+            <aside class="lg:w-80 bg-white rounded-xl shadow-sm border border-slate-200 p-6 h-fit sticky top-24">
+                <h2 class="text-lg font-semibold text-slate-800 mb-4">Search Filters</h2>
+                
+                <form data-implementation="Should implement debounced search with React hooks">
+                    <!-- Location Filter -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Location</label>
+                        <select 
+                            data-bind="filters.city" 
+                            data-event="change:handleLocationChange"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                        >
+                            <option value="">Select City</option>
+                            <option value="bangalore" data-mock="true">Bangalore</option>
+                            <option value="mumbai" data-mock="true">Mumbai</option>
+                            <option value="delhi" data-mock="true">Delhi</option>
+                            <option value="pune" data-mock="true">Pune</option>
+                            <option value="chennai" data-mock="true">Chennai</option>
+                        </select>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Price Range</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <input 
+                                type="number" 
+                                placeholder="Min Price"
+                                data-bind="filters.minPrice"
+                                data-event="input:handlePriceChange"
+                                data-implementation="Implement debouncing for price inputs"
+                                class="border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                            >
+                            <input 
+                                type="number" 
+                                placeholder="Max Price"
+                                data-bind="filters.maxPrice"
+                                data-event="input:handlePriceChange"
+                                class="border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Property Type -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Property Type</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" value="apartment" data-bind="filters.propertyType" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500">
+                                <span class="ml-2 text-sm text-slate-600">Apartment</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" value="house" data-bind="filters.propertyType" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500">
+                                <span class="ml-2 text-sm text-slate-600">Independent House</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" value="villa" data-bind="filters.propertyType" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500">
+                                <span class="ml-2 text-sm text-slate-600">Villa</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" value="plot" data-bind="filters.propertyType" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500">
+                                <span class="ml-2 text-sm text-slate-600">Plot/Land</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Bedrooms -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Bedrooms</label>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button type="button" data-bind="filters.bedrooms" data-event="click:handleBedroomSelect" class="py-2 px-3 border border-slate-300 rounded-lg text-sm hover:border-primary-500 focus:ring-2 focus:ring-primary-500 transition-colors">1</button>
+                            <button type="button" data-bind="filters.bedrooms" data-event="click:handleBedroomSelect" class="py-2 px-3 border border-slate-300 rounded-lg text-sm hover:border-primary-500 focus:ring-2 focus:ring-primary-500 transition-colors">2</button>
+                            <button type="button" data-bind="filters.bedrooms" data-event="click:handleBedroomSelect" class="py-2 px-3 border border-slate-300 rounded-lg text-sm hover:border-primary-500 focus:ring-2 focus:ring-primary-500 transition-colors">3</button>
+                            <button type="button" data-bind="filters.bedrooms" data-event="click:handleBedroomSelect" class="py-2 px-3 border border-slate-300 rounded-lg text-sm hover:border-primary-500 focus:ring-2 focus:ring-primary-500 transition-colors">4+</button>
+                        </div>
+                    </div>
+
+                    <!-- Sort Options -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Sort By</label>
+                        <select 
+                            data-bind="filters.sortBy"
+                            data-event="change:handleSortChange"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                        >
+                            <option value="relevance">Relevance</option>
+                            <option value="price_low">Price: Low to High</option>
+                            <option value="price_high">Price: High to Low</option>
+                            <option value="date_new">Newest First</option>
+                            <option value="date_old">Oldest First</option>
+                        </select>
+                    </div>
+
+                    <button 
+                        type="submit"
+                        data-event="click:handleSearch"
+                        data-implementation="Should validate form before submission"
+                        class="w-full bg-primary-600 text-white py-2 px-4 rounded-lg hover:bg-primary-700 focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-colors font-medium"
+                    >
+                        Search Properties
+                    </button>
+
+                    <button 
+                        type="button"
+                        data-event="click:handleClearFilters"
+                        class="w-full mt-2 text-slate-600 py-2 px-4 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+                    >
+                        Clear Filters
+                    </button>
+                </form>
+            </aside>
+            <!-- @END_COMPONENT: SearchFilters -->
+
+            <main class="flex-1">
+                <!-- Results Header -->
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-semibold text-slate-800" data-bind="searchResults.totalCount">2,847 Properties</h2>
+                        <p class="text-slate-600 mt-1" data-bind="searchResults.location">in Bangalore, Karnataka</p>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4 mt-4 sm:mt-0">
+                        <button 
+                            data-event="click:toggleView"
+                            data-bind="viewMode"
+                            class="flex items-center space-x-2 px-4 py-2 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+                        >
+                            <i class="fas fa-th-large"></i>
+                            <span>Grid View</span>
+                        </button>
+                        <button 
+                            data-event="click:toggleMap"
+                            data-bind="showMap"
+                            class="flex items-center space-x-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
+                        >
+                            <i class="fas fa-map"></i>
+                            <span>Show Map</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- @COMPONENT: PropertyGrid [responsive grid of property cards] -->
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mb-8">
+                    <!-- @MAP: properties.map(property => ( -->
+                    
+                    <!-- Property Card 1 -->
+                    <div data-mock="true" class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer" data-event="click:handlePropertyClick" data-bind="property.id">
+                        <div class="relative">
+                            <!-- Modern apartment with city skyline view -->
+                            <img 
+                                src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                alt="Modern 3BHK apartment in Koramangala"
+                                class="w-full h-48 object-cover"
+                                data-mock-image="true"
+                            >
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-emerald-600 text-white px-2 py-1 rounded-md text-xs font-medium">FEATURED</span>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <button class="bg-white/80 hover:bg-white p-2 rounded-full transition-colors">
+                                    <i class="fas fa-heart text-slate-400 hover:text-red-500"></i>
+                                </button>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <div class="flex items-center space-x-1 bg-black/50 text-white px-2 py-1 rounded-md text-xs">
+                                    <i class="fas fa-camera"></i>
+                                    <span data-bind="property.imageCount">12</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-semibold text-slate-800 line-clamp-1" data-bind="property.title" data-mock="true">Luxurious 3BHK Apartment</h3>
+                                <span class="text-lg font-bold text-primary-600" data-bind="property.price" data-mock="true">₹85 L</span>
+                            </div>
+                            
+                            <p class="text-slate-600 text-sm mb-3" data-bind="property.location" data-mock="true">Koramangala 5th Block, Bangalore</p>
+                            
+                            <div class="flex items-center space-x-4 text-sm text-slate-600 mb-3">
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-bed"></i>
+                                    <span data-bind="property.bedrooms" data-mock="true">3</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-bath"></i>
+                                    <span data-bind="property.bathrooms" data-mock="true">2</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-ruler-combined"></i>
+                                    <span data-bind="property.area" data-mock="true">1,450 sq ft</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs text-slate-500" data-bind="property.listedDate" data-mock="true">Listed 2 days ago</span>
+                                </div>
+                                <button 
+                                    data-event="click:showNearbyAmenities"
+                                    data-bind="property.id"
+                                    class="text-primary-600 text-sm font-medium hover:text-primary-700 transition-colors"
+                                >
+                                    View Amenities
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Card 2 -->
+                    <div data-mock="true" class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer" data-event="click:handlePropertyClick">
+                        <div class="relative">
+                            <!-- Elegant villa with garden view -->
+                            <img 
+                                src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                alt="Independent villa with garden"
+                                class="w-full h-48 object-cover"
+                                data-mock-image="true"
+                            >
+                            <div class="absolute top-4 right-4">
+                                <button class="bg-white/80 hover:bg-white p-2 rounded-full transition-colors">
+                                    <i class="fas fa-heart text-red-500"></i>
+                                </button>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <div class="flex items-center space-x-1 bg-black/50 text-white px-2 py-1 rounded-md text-xs">
+                                    <i class="fas fa-camera"></i>
+                                    <span data-mock="true">8</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-semibold text-slate-800 line-clamp-1" data-mock="true">Independent Villa with Garden</h3>
+                                <span class="text-lg font-bold text-primary-600" data-mock="true">₹1.2 Cr</span>
+                            </div>
+                            
+                            <p class="text-slate-600 text-sm mb-3" data-mock="true">Whitefield, Bangalore</p>
+                            
+                            <div class="flex items-center space-x-4 text-sm text-slate-600 mb-3">
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-bed"></i>
+                                    <span data-mock="true">4</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-bath"></i>
+                                    <span data-mock="true">3</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-ruler-combined"></i>
+                                    <span data-mock="true">2,200 sq ft</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs text-slate-500" data-mock="true">Listed 1 week ago</span>
+                                </div>
+                                <button class="text-primary-600 text-sm font-medium hover:text-primary-700 transition-colors">
+                                    View Amenities
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Card 3 -->
+                    <div data-mock="true" class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer" data-event="click:handlePropertyClick">
+                        <div class="relative">
+                            <!-- Contemporary high-rise apartment -->
+                            <img 
+                                src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                alt="High-rise apartment with city view"
+                                class="w-full h-48 object-cover"
+                                data-mock-image="true"
+                            >
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-amber-500 text-white px-2 py-1 rounded-md text-xs font-medium">NEW</span>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <button class="bg-white/80 hover:bg-white p-2 rounded-full transition-colors">
+                                    <i class="fas fa-heart text-slate-400 hover:text-red-500"></i>
+                                </button>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <div class="flex items-center space-x-1 bg-black/50 text-white px-2 py-1 rounded-md text-xs">
+                                    <i class="fas fa-camera"></i>
+                                    <span data-mock="true">15</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-semibold text-slate-800 line-clamp-1" data-mock="true">Premium 2BHK High-Rise</h3>
+                                <span class="text-lg font-bold text-primary-600" data-mock="true">₹65 L</span>
+                            </div>
+                            
+                            <p class="text-slate-600 text-sm mb-3" data-mock="true">Indiranagar, Bangalore</p>
+                            
+                            <div class="flex items-center space-x-4 text-sm text-slate-600 mb-3">
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-bed"></i>
+                                    <span data-mock="true">2</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-bath"></i>
+                                    <span data-mock="true">2</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-ruler-combined"></i>
+                                    <span data-mock="true">1,200 sq ft</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs text-slate-500" data-mock="true">Listed today</span>
+                                </div>
+                                <button class="text-primary-600 text-sm font-medium hover:text-primary-700 transition-colors">
+                                    View Amenities
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Card 4 -->
+                    <div data-mock="true" class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer" data-event="click:handlePropertyClick">
+                        <div class="relative">
+                            <!-- Spacious penthouse with terrace -->
+                            <img 
+                                src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                alt="Penthouse with terrace garden"
+                                class="w-full h-48 object-cover"
+                                data-mock-image="true"
+                            >
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-purple-600 text-white px-2 py-1 rounded-md text-xs font-medium">PREMIUM</span>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <button class="bg-white/80 hover:bg-white p-2 rounded-full transition-colors">
+                                    <i class="fas fa-heart text-slate-400 hover:text-red-500"></i>
+                                </button>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <div class="flex items-center space-x-1 bg-black/50 text-white px-2 py-1 rounded-md text-xs">
+                                    <i class="fas fa-camera"></i>
+                                    <span data-mock="true">20</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-semibold text-slate-800 line-clamp-1" data-mock="true">Penthouse with Terrace</h3>
+                                <span class="text-lg font-bold text-primary-600" data-mock="true">₹2.5 Cr</span>
+                            </div>
+                            
+                            <p class="text-slate-600 text-sm mb-3" data-mock="true">UB City Mall, Bangalore</p>
+                            
+                            <div class="flex items-center space-x-4 text-sm text-slate-600 mb-3">
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-bed"></i>
+                                    <span data-mock="true">5</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-bath"></i>
+                                    <span data-mock="true">4</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-ruler-combined"></i>
+                                    <span data-mock="true">3,500 sq ft</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs text-slate-500" data-mock="true">Listed 3 days ago</span>
+                                </div>
+                                <button class="text-primary-600 text-sm font-medium hover:text-primary-700 transition-colors">
+                                    View Amenities
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Card 5 -->
+                    <div data-mock="true" class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer" data-event="click:handlePropertyClick">
+                        <div class="relative">
+                            <!-- Studio apartment with modern design -->
+                            <img 
+                                src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                alt="Modern studio apartment"
+                                class="w-full h-48 object-cover"
+                                data-mock-image="true"
+                            >
+                            <div class="absolute top-4 right-4">
+                                <button class="bg-white/80 hover:bg-white p-2 rounded-full transition-colors">
+                                    <i class="fas fa-heart text-slate-400 hover:text-red-500"></i>
+                                </button>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <div class="flex items-center space-x-1 bg-black/50 text-white px-2 py-1 rounded-md text-xs">
+                                    <i class="fas fa-camera"></i>
+                                    <span data-mock="true">6</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-semibold text-slate-800 line-clamp-1" data-mock="true">Modern Studio Apartment</h3>
+                                <span class="text-lg font-bold text-primary-600" data-mock="true">₹35 L</span>
+                            </div>
+                            
+                            <p class="text-slate-600 text-sm mb-3" data-mock="true">HSR Layout, Bangalore</p>
+                            
+                            <div class="flex items-center space-x-4 text-sm text-slate-600 mb-3">
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-bed"></i>
+                                    <span data-mock="true">1</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-bath"></i>
+                                    <span data-mock="true">1</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-ruler-combined"></i>
+                                    <span data-mock="true">650 sq ft</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs text-slate-500" data-mock="true">Listed 5 days ago</span>
+                                </div>
+                                <button class="text-primary-600 text-sm font-medium hover:text-primary-700 transition-colors">
+                                    View Amenities
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Card 6 -->
+                    <div data-mock="true" class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow duration-300 cursor-pointer" data-event="click:handlePropertyClick">
+                        <div class="relative">
+                            <!-- Duplex house with contemporary architecture -->
+                            <img 
+                                src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                                alt="Contemporary duplex house"
+                                class="w-full h-48 object-cover"
+                                data-mock-image="true"
+                            >
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-emerald-600 text-white px-2 py-1 rounded-md text-xs font-medium">FEATURED</span>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <button class="bg-white/80 hover:bg-white p-2 rounded-full transition-colors">
+                                    <i class="fas fa-heart text-slate-400 hover:text-red-500"></i>
+                                </button>
+                            </div>
+                            <div class="absolute bottom-4 left-4">
+                                <div class="flex items-center space-x-1 bg-black/50 text-white px-2 py-1 rounded-md text-xs">
+                                    <i class="fas fa-camera"></i>
+                                    <span data-mock="true">10</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-semibold text-slate-800 line-clamp-1" data-mock="true">Contemporary Duplex</h3>
+                                <span class="text-lg font-bold text-primary-600" data-mock="true">₹1.8 Cr</span>
+                            </div>
+                            
+                            <p class="text-slate-600 text-sm mb-3" data-mock="true">Sarjapur Road, Bangalore</p>
+                            
+                            <div class="flex items-center space-x-4 text-sm text-slate-600 mb-3">
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-bed"></i>
+                                    <span data-mock="true">4</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-bath"></i>
+                                    <span data-mock="true">3</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-ruler-combined"></i>
+                                    <span data-mock="true">2,800 sq ft</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs text-slate-500" data-mock="true">Listed 1 day ago</span>
+                                </div>
+                                <button class="text-primary-600 text-sm font-medium hover:text-primary-700 transition-colors">
+                                    View Amenities
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- @END_MAP )) -->
+                </div>
+                <!-- @END_COMPONENT: PropertyGrid -->
+
+                <!-- @COMPONENT: Pagination [navigation controls] -->
+                <div class="flex flex-col sm:flex-row justify-between items-center bg-white rounded-xl shadow-sm border border-slate-200 p-4">
+                    <div class="text-sm text-slate-600 mb-4 sm:mb-0" data-bind="paginationInfo">
+                        Showing <span class="font-medium" data-mock="true">1-12</span> of <span class="font-medium" data-mock="true">2,847</span> properties
+                    </div>
+                    
+                    <div class="flex items-center space-x-2">
+                        <button 
+                            data-event="click:previousPage"
+                            data-bind="currentPage"
+                            class="px-3 py-2 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                            disabled
+                        >
+                            <i class="fas fa-chevron-left mr-1"></i>
+                            Previous
+                        </button>
+                        
+                        <div class="flex items-center space-x-1">
+                            <button class="px-3 py-2 bg-primary-600 text-white rounded-lg text-sm font-medium" data-mock="true">1</button>
+                            <button class="px-3 py-2 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors" data-mock="true">2</button>
+                            <button class="px-3 py-2 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors" data-mock="true">3</button>
+                            <span class="px-2 text-slate-400">...</span>
+                            <button class="px-3 py-2 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors" data-mock="true">237</button>
+                        </div>
+                        
+                        <button 
+                            data-event="click:nextPage"
+                            data-bind="currentPage"
+                            class="px-3 py-2 border border-slate-300 rounded-lg text-sm hover:bg-slate-50 transition-colors"
+                        >
+                            Next
+                            <i class="fas fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: Pagination -->
+            </main>
+        </div>
+    </div>
+
+    <!-- @COMPONENT: PropertyModal [detailed property view with map] -->
+    <!-- @STATE: showPropertyModal:boolean = false -->
+    <div id="propertyModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden" data-bind="showPropertyModal" data-event="click:closeModal">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-hidden" data-event="click:stopPropagation">
+                <div class="flex flex-col lg:flex-row h-full">
+                    <!-- Property Images Section -->
+                    <div class="lg:w-1/2 bg-slate-100">
+                        <div class="relative h-64 lg:h-full">
+                            <!-- High-resolution property interior -->
+                            <img 
+                                src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800" 
+                                alt="Property main image"
+                                class="w-full h-full object-cover"
+                                data-bind="selectedProperty.mainImage"
+                                data-mock-image="true"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                            <button class="absolute top-4 right-4 bg-white/90 hover:bg-white p-2 rounded-full transition-colors" data-event="click:closeModal">
+                                <i class="fas fa-times text-slate-600"></i>
+                            </button>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <div class="flex items-center justify-between text-white">
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-camera"></i>
+                                        <span data-bind="selectedProperty.imageCount" data-mock="true">15 Photos</span>
+                                    </div>
+                                    <button class="bg-white/20 hover:bg-white/30 px-3 py-1 rounded-lg text-sm transition-colors">
+                                        View All
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Details Section -->
+                    <div class="lg:w-1/2 overflow-y-auto">
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h2 class="text-2xl font-bold text-slate-800 mb-2" data-bind="selectedProperty.title" data-mock="true">Luxurious 3BHK Apartment</h2>
+                                    <p class="text-slate-600 flex items-center">
+                                        <i class="fas fa-map-marker-alt mr-2"></i>
+                                        <span data-bind="selectedProperty.fullAddress" data-mock="true">Koramangala 5th Block, Bangalore, Karnataka 560095</span>
+                                    </p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-2xl font-bold text-primary-600" data-bind="selectedProperty.price" data-mock="true">₹85 Lakhs</div>
+                                    <div class="text-sm text-slate-500" data-bind="selectedProperty.pricePerSqft" data-mock="true">₹5,862 per sq ft</div>
+                                </div>
+                            </div>
+
+                            <!-- Property Stats -->
+                            <div class="grid grid-cols-3 gap-4 mb-6 p-4 bg-slate-50 rounded-xl">
+                                <div class="text-center">
+                                    <div class="text-lg font-semibold text-slate-800" data-bind="selectedProperty.bedrooms" data-mock="true">3</div>
+                                    <div class="text-sm text-slate-600">Bedrooms</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-lg font-semibold text-slate-800" data-bind="selectedProperty.bathrooms" data-mock="true">2</div>
+                                    <div class="text-sm text-slate-600">Bathrooms</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-lg font-semibold text-slate-800" data-bind="selectedProperty.area" data-mock="true">1,450</div>
+                                    <div class="text-sm text-slate-600">Sq Ft</div>
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="mb-6">
+                                <h3 class="font-semibold text-slate-800 mb-2">Description</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed" data-bind="selectedProperty.description" data-mock="true">
+                                    Experience luxury living in this beautifully designed 3BHK apartment located in the heart of Koramangala. Features include premium finishes, modern amenities, and convenient access to tech parks and shopping centers.
+                                </p>
+                            </div>
+
+                            <!-- Amenities -->
+                            <div class="mb-6">
+                                <h3 class="font-semibold text-slate-800 mb-3">Amenities</h3>
+                                <div class="grid grid-cols-2 gap-2 text-sm">
+                                    <!-- @MAP: selectedProperty.amenities.map(amenity => ( -->
+                                    <div class="flex items-center space-x-2" data-mock="true">
+                                        <i class="fas fa-check text-emerald-600"></i>
+                                        <span class="text-slate-600">Swimming Pool</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2" data-mock="true">
+                                        <i class="fas fa-check text-emerald-600"></i>
+                                        <span class="text-slate-600">Gymnasium</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2" data-mock="true">
+                                        <i class="fas fa-check text-emerald-600"></i>
+                                        <span class="text-slate-600">24/7 Security</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2" data-mock="true">
+                                        <i class="fas fa-check text-emerald-600"></i>
+                                        <span class="text-slate-600">Power Backup</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2" data-mock="true">
+                                        <i class="fas fa-check text-emerald-600"></i>
+                                        <span class="text-slate-600">Parking Space</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2" data-mock="true">
+                                        <i class="fas fa-check text-emerald-600"></i>
+                                        <span class="text-slate-600">Club House</span>
+                                    </div>
+                                    <!-- @END_MAP )) -->
+                                </div>
+                            </div>
+
+                            <!-- @COMPONENT: NearbyAmenities [Google Maps integration] -->
+                            <div class="mb-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="font-semibold text-slate-800">Nearby Places</h3>
+                                    <button 
+                                        data-event="click:loadNearbyAmenities"
+                                        data-bind="selectedProperty.id"
+                                        data-implementation="Should call Google Maps API for nearby places"
+                                        class="text-primary-600 text-sm font-medium hover:text-primary-700 transition-colors"
+                                    >
+                                        <i class="fas fa-refresh mr-1"></i>
+                                        Refresh
+                                    </button>
+                                </div>
+                                
+                                <!-- Amenity Categories -->
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <button class="px-3 py-1 bg-primary-600 text-white rounded-full text-xs font-medium" data-mock="true">Schools</button>
+                                    <button class="px-3 py-1 border border-slate-300 text-slate-600 rounded-full text-xs hover:bg-slate-50 transition-colors" data-mock="true">Hospitals</button>
+                                    <button class="px-3 py-1 border border-slate-300 text-slate-600 rounded-full text-xs hover:bg-slate-50 transition-colors" data-mock="true">Restaurants</button>
+                                    <button class="px-3 py-1 border border-slate-300 text-slate-600 rounded-full text-xs hover:bg-slate-50 transition-colors" data-mock="true">Malls</button>
+                                    <button class="px-3 py-1 border border-slate-300 text-slate-600 rounded-full text-xs hover:bg-slate-50 transition-colors" data-mock="true">Transport</button>
+                                </div>
+
+                                <!-- @FUNCTIONALITY: This component should fetch nearby amenities using Google Places API -->
+                                <div class="space-y-3 max-h-64 overflow-y-auto">
+                                    <!-- @MAP: nearbyAmenities.map(amenity => ( -->
+                                    <div class="flex items-center justify-between p-3 border border-slate-200 rounded-lg" data-mock="true">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
+                                                <i class="fas fa-graduation-cap text-primary-600 text-xs"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-slate-800 text-sm" data-bind="amenity.name">Delhi Public School</div>
+                                                <div class="text-xs text-slate-500" data-bind="amenity.address">Koramangala, Bangalore</div>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-sm font-medium text-slate-800" data-bind="amenity.distance">0.8 km</div>
+                                            <div class="text-xs text-slate-500" data-bind="amenity.duration">3 min drive</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center justify-between p-3 border border-slate-200 rounded-lg" data-mock="true">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center">
+                                                <i class="fas fa-hospital text-emerald-600 text-xs"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-slate-800 text-sm">Manipal Hospital</div>
+                                                <div class="text-xs text-slate-500">HAL Airport Road</div>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-sm font-medium text-slate-800">1.2 km</div>
+                                            <div class="text-xs text-slate-500">5 min drive</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center justify-between p-3 border border-slate-200 rounded-lg" data-mock="true">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                                                <i class="fas fa-utensils text-orange-600 text-xs"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-slate-800 text-sm">Forum Mall</div>
+                                                <div class="text-xs text-slate-500">Koramangala</div>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-sm font-medium text-slate-800">0.5 km</div>
+                                            <div class="text-xs text-slate-500">2 min walk</div>
+                                        </div>
+                                    </div>
+                                    <!-- @END_MAP )) -->
+                                </div>
+                            </div>
+                            <!-- @END_COMPONENT: NearbyAmenities -->
+
+                            <!-- Action Buttons -->
+                            <div class="flex space-x-3 pt-4 border-t border-slate-200">
+                                <button 
+                                    data-event="click:scheduleVisit"
+                                    data-implementation="Should open booking form"
+                                    class="flex-1 bg-primary-600 text-white py-3 px-4 rounded-lg font-medium hover:bg-primary-700 transition-colors"
+                                >
+                                    Schedule Visit
+                                </button>
+                                <button 
+                                    data-event="click:contactAgent"
+                                    class="flex-1 border border-primary-600 text-primary-600 py-3 px-4 rounded-lg font-medium hover:bg-primary-50 transition-colors"
+                                >
+                                    Contact Agent
+                                </button>
+                                <button 
+                                    data-event="click:saveProperty"
+                                    class="px-4 py-3 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+                                >
+                                    <i class="fas fa-heart text-slate-400"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: PropertyModal -->
+
+    <!-- @COMPONENT: GoogleMapsModal [interactive map view] -->
+    <!-- @STATE: showMapModal:boolean = false -->
+    <div id="mapModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden" data-bind="showMapModal">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-7xl max-h-[90vh] overflow-hidden">
+                <div class="flex items-center justify-between p-4 border-b border-slate-200">
+                    <h2 class="text-xl font-semibold text-slate-800">Property Map View</h2>
+                    <button data-event="click:closeMapModal" class="p-2 hover:bg-slate-100 rounded-lg transition-colors">
+                        <i class="fas fa-times text-slate-600"></i>
+                    </button>
+                </div>
+                
+                <div class="flex h-[calc(90vh-120px)]">
+                    <!-- Map Controls Sidebar -->
+                    <div class="w-80 bg-slate-50 p-4 overflow-y-auto">
+                        <div class="space-y-4">
+                            <!-- Map Filters -->
+                            <div>
+                                <h3 class="font-medium text-slate-800 mb-3">Map Options</h3>
+                                <div class="space-y-2">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" checked class="rounded border-slate-300 text-primary-600 focus:ring-primary-500">
+                                        <span class="ml-2 text-sm text-slate-600">Show Properties</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500">
+                                        <span class="ml-2 text-sm text-slate-600">Show Schools</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500">
+                                        <span class="ml-2 text-sm text-slate-600">Show Hospitals</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500">
+                                        <span class="ml-2 text-sm text-slate-600">Show Transport</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Nearby Properties -->
+                            <div>
+                                <h3 class="font-medium text-slate-800 mb-3">Nearby Properties</h3>
+                                <div class="space-y-2">
+                                    <!-- @MAP: nearbyProperties.map(property => ( -->
+                                    <div class="p-3 bg-white rounded-lg border border-slate-200 hover:border-primary-300 cursor-pointer transition-colors" data-mock="true" data-event="click:focusPropertyOnMap">
+                                        <div class="flex justify-between items-start">
+                                            <div>
+                                                <div class="font-medium text-slate-800 text-sm">Luxurious 3BHK</div>
+                                                <div class="text-xs text-slate-500">Koramangala</div>
+                                            </div>
+                                            <div class="text-sm font-medium text-primary-600">₹85L</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="p-3 bg-white rounded-lg border border-slate-200 hover:border-primary-300 cursor-pointer transition-colors" data-mock="true">
+                                        <div class="flex justify-between items-start">
+                                            <div>
+                                                <div class="font-medium text-slate-800 text-sm">Villa with Garden</div>
+                                                <div class="text-xs text-slate-500">Whitefield</div>
+                                            </div>
+                                            <div class="text-sm font-medium text-primary-600">₹1.2Cr</div>
+                                        </div>
+                                    </div>
+                                    <!-- @END_MAP )) -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Container -->
+                    <div class="flex-1 relative">
+                        <!-- @FUNCTIONALITY: This should implement Google Maps with property markers and clustering -->
+                        <div class="w-full h-full bg-slate-200 flex items-center justify-center" data-implementation="Google Maps integration with property markers, clustering, and amenity overlays">
+                            <div class="text-center">
+                                <i class="fas fa-map text-4xl text-slate-400 mb-4"></i>
+                                <div class="text-slate-600 font-medium">Interactive Google Maps</div>
+                                <div class="text-sm text-slate-500 mt-1">Properties • Amenities • Navigation</div>
+                            </div>
+                        </div>
+
+                        <!-- Map Legend -->
+                        <div class="absolute top-4 right-4 bg-white rounded-lg shadow-lg p-3">
+                            <h4 class="font-medium text-slate-800 text-sm mb-2">Legend</h4>
+                            <div class="space-y-1 text-xs">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 bg-primary-600 rounded-full"></div>
+                                    <span class="text-slate-600">Properties</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 bg-emerald-600 rounded-full"></div>
+                                    <span class="text-slate-600">Schools</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 bg-red-600 rounded-full"></div>
+                                    <span class="text-slate-600">Hospitals</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 bg-orange-600 rounded-full"></div>
+                                    <span class="text-slate-600">Transport</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Map Controls -->
+                        <div class="absolute bottom-4 left-4 bg-white rounded-lg shadow-lg p-2">
+                            <div class="flex flex-col space-y-2">
+                                <button class="p-2 hover:bg-slate-100 rounded transition-colors" title="Zoom In">
+                                    <i class="fas fa-plus text-slate-600"></i>
+                                </button>
+                                <button class="p-2 hover:bg-slate-100 rounded transition-colors" title="Zoom Out">
+                                    <i class="fas fa-minus text-slate-600"></i>
+                                </button>
+                                <button class="p-2 hover:bg-slate-100 rounded transition-colors" title="Reset View">
+                                    <i class="fas fa-expand-arrows-alt text-slate-600"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: GoogleMapsModal -->
+
+    <!-- Loading States -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-white/80 backdrop-blur-sm z-50 hidden flex items-center justify-center" data-bind="loading">
+        <div class="text-center">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto mb-4"></div>
+            <div class="text-slate-600 font-medium">Loading properties...</div>
+        </div>
+    </div>
+
+    <script>
+        // TODO: Implement React hooks for state management
+        // TODO: Implement Google Maps JavaScript API integration
+        // TODO: Add debouncing for search inputs
+        // TODO: Implement virtual scrolling for large result sets
+        // TODO: Add caching for API responses
+        // TODO: Implement error boundaries and retry logic
+
+        (function() {
+            // Scoped JavaScript for demo interactions
+            let currentView = 'grid';
+            let showMap = false;
+            let currentPage = 1;
+
+            // Demo modal functionality
+            function showPropertyModal() {
+                document.getElementById('propertyModal').classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function hidePropertyModal() {
+                document.getElementById('propertyModal').classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+
+            function showMapModal() {
+                document.getElementById('mapModal').classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function hideMapModal() {
+                document.getElementById('mapModal').classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+
+            // Event listeners for demo
+            document.addEventListener('click', function(e) {
+                // Property card clicks
+                if (e.target.closest('.bg-white.rounded-xl.shadow-sm')) {
+                    const card = e.target.closest('.bg-white.rounded-xl.shadow-sm');
+                    if (card.dataset.mock === 'true') {
+                        showPropertyModal();
+                    }
+                }
+
+                // Modal close buttons
+                if (e.target.closest('[data-event*="closeModal"]')) {
+                    hidePropertyModal();
+                }
+
+                if (e.target.closest('[data-event*="closeMapModal"]')) {
+                    hideMapModal();
+                }
+
+                // Show map button
+                if (e.target.closest('[data-event*="toggleMap"]')) {
+                    showMapModal();
+                }
+
+                // Modal backdrop clicks
+                if (e.target.id === 'propertyModal') {
+                    hidePropertyModal();
+                }
+
+                if (e.target.id === 'mapModal') {
+                    hideMapModal();
+                }
+            });
+
+            // Prevent modal content clicks from closing modal
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('[data-event*="stopPropagation"]')) {
+                    e.stopPropagation();
+                }
+            });
+
+            // Demo search functionality with debouncing
+            let searchTimeout;
+            const searchInput = document.querySelector('[data-bind="searchQuery"]');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(function() {
+                        console.log('Searching for:', searchInput.value);
+                        // TODO: Implement actual search API call
+                    }, 300);
+                });
+            }
+
+            // Demo bedroom filter selection
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('[data-event*="handleBedroomSelect"]')) {
+                    const buttons = document.querySelectorAll('[data-event*="handleBedroomSelect"]');
+                    buttons.forEach(btn => btn.classList.remove('bg-primary-600', 'text-white'));
+                    e.target.classList.add('bg-primary-600', 'text-white');
+                }
+            });
+
+            console.log('BhuExpert Property Search Platform - Demo Mode');
+            console.log('Features: Property search, filtering, Google Maps integration, responsive design');
+        })();
+    </script>
+</body>
+</html>
