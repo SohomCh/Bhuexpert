@@ -9,6 +9,13 @@ import { z } from "zod";
 export async function registerRoutes(app: Express): Promise<Server> {
   const googleMapsService = new GoogleMapsService();
 
+  // API configuration endpoint
+  app.get("/api/config", (req, res) => {
+    res.json({
+      googleMapsApiKey: process.env.GOOGLE_API_KEY || ''
+    });
+  });
+
   // Property search endpoint
   app.get("/api/properties/search", async (req, res) => {
     try {
