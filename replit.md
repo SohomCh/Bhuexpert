@@ -62,6 +62,6 @@ Preferred communication style: Simple, everyday language.
 - **PostCSS**: CSS processing with Tailwind CSS and Autoprefixer
 
 ### Deployment & Environment
-- **Replit Integration**: Cartographer plugin and runtime error overlay for Replit development environment
+- **Development Environment**: Vite development server with hot module replacement
 - **Environment Variables**: Google Maps API key and database URL configuration
 - **Static Assets**: Vite handles client-side assets with proper bundling and optimization
