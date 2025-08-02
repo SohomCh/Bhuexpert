@@ -242,6 +242,199 @@ export class MemStorage implements IStorage {
         status: "active",
         pricePerSqft: "15493",
         featured: true,
+      },
+      // Delhi Properties
+      {
+        id: "9",
+        title: "DLF The Crest - 4BHK Penthouse",
+        description: "Ultra-luxury 4BHK penthouse in DLF The Crest, Golf Course Road, Gurgaon. Features private terrace, panoramic city views, premium finishes, and access to exclusive amenities. Perfect for luxury living with world-class facilities.",
+        price: "45000000",
+        location: {
+          city: "Delhi",
+          state: "Delhi",
+          pincode: "122002",
+          address: "Golf Course Road, Gurgaon, Delhi NCR",
+          coordinates: { lat: 28.4844, lng: 77.0917 }
+        },
+        propertyType: "penthouse",
+        bedrooms: 4,
+        bathrooms: 5,
+        area: 4200,
+        amenities: ["Private Terrace", "Swimming Pool", "Golf Course Access", "Concierge", "Valet Parking", "Gym", "Spa", "Security"],
+        images: [
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
+          "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
+          "https://images.unsplash.com/photo-1600607688960-e095c8bc963c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800"
+        ],
+        listedDate: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+        status: "active",
+        pricePerSqft: "10714",
+        featured: true,
+      },
+      {
+        id: "10",
+        title: "M3M Golf Estate - 3BHK Villa",
+        description: "Premium 3BHK villa in M3M Golf Estate, Sector 65, Gurgaon. Independent villa with private garden, modern architecture, and golf course views. Features premium amenities and excellent connectivity to business districts.",
+        price: "32000000",
+        location: {
+          city: "Delhi",
+          state: "Delhi",
+          pincode: "122001",
+          address: "Sector 65, Gurgaon, Delhi NCR",
+          coordinates: { lat: 28.3949, lng: 77.0630 }
+        },
+        propertyType: "villa",
+        bedrooms: 3,
+        bathrooms: 4,
+        area: 2800,
+        amenities: ["Private Garden", "Golf View", "Security", "Parking", "Clubhouse", "Swimming Pool", "Power Backup"],
+        images: [
+          "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
+          "https://images.unsplash.com/photo-1600585154526-990dced4db0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
+          "https://images.unsplash.com/photo-1600566753051-d36dd1ec98e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800"
+        ],
+        listedDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+        status: "active",
+        pricePerSqft: "11429",
+        featured: false,
+      },
+      // Pune Properties
+      {
+        id: "11",
+        title: "Kohinoor City - 2BHK Apartment",
+        description: "Modern 2BHK apartment in Kohinoor City, Kurla West, Pune. Features contemporary design, excellent connectivity to IT hubs, and premium amenities. Perfect for young professionals and small families seeking modern living.",
+        price: "9500000",
+        location: {
+          city: "Pune",
+          state: "Maharashtra",
+          pincode: "411033",
+          address: "Kurla West, Pune",
+          coordinates: { lat: 18.5679, lng: 73.8157 }
+        },
+        propertyType: "apartment",
+        bedrooms: 2,
+        bathrooms: 2,
+        area: 1400,
+        amenities: ["Swimming Pool", "Gym", "Security", "Parking", "Clubhouse", "Power Backup", "Garden"],
+        images: [
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
+          "https://images.unsplash.com/photo-1560449752-6ef5bc62b519?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
+          "https://images.unsplash.com/photo-1571955465402-3d4710fe3ad9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800"
+        ],
+        listedDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+        status: "active",
+        pricePerSqft: "6786",
+        featured: false,
+      },
+      {
+        id: "12",
+        title: "Amanora Park Town - Studio Apartment",
+        description: "Compact studio apartment in Amanora Park Town, Hadapsar, Pune. Perfect for young professionals, featuring modern amenities, excellent connectivity, and vibrant community living. Ideal investment opportunity.",
+        price: "4200000",
+        location: {
+          city: "Pune",
+          state: "Maharashtra",
+          pincode: "411028",
+          address: "Hadapsar, Pune",
+          coordinates: { lat: 18.5018, lng: 73.9277 }
+        },
+        propertyType: "studio",
+        bedrooms: 1,
+        bathrooms: 1,
+        area: 650,
+        amenities: ["Swimming Pool", "Gym", "Security", "Parking", "Food Court", "Shopping Mall", "Medical Center"],
+        images: [
+          "https://images.unsplash.com/photo-1493809842364-78817add7ffb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
+          "https://images.unsplash.com/photo-1560185127-6ed189bf02f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
+          "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800"
+        ],
+        listedDate: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000),
+        status: "active",
+        pricePerSqft: "6462",
+        featured: false,
+      },
+      // Chennai Properties
+      {
+        id: "13",
+        title: "Phoenix MarketCity - 3BHK Duplex",
+        description: "Spacious 3BHK duplex in Phoenix MarketCity, Velachery, Chennai. Features two-level living, modern design, premium amenities, and excellent connectivity to IT corridor. Perfect for families seeking luxury and convenience.",
+        price: "14500000",
+        location: {
+          city: "Chennai",
+          state: "Tamil Nadu",
+          pincode: "600042",
+          address: "Velachery, Chennai",
+          coordinates: { lat: 12.9822, lng: 80.2189 }
+        },
+        propertyType: "duplex",
+        bedrooms: 3,
+        bathrooms: 3,
+        area: 2100,
+        amenities: ["Duplex Design", "Swimming Pool", "Gym", "Security", "Parking", "Shopping Mall Access", "Clubhouse"],
+        images: [
+          "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
+          "https://images.unsplash.com/photo-1600566753051-d36dd1ec98e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
+          "https://images.unsplash.com/photo-1615874959474-d609969a20ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800"
+        ],
+        listedDate: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
+        status: "active",
+        pricePerSqft: "6905",
+        featured: true,
+      },
+      {
+        id: "14",
+        title: "ECR Farmhouse - 5BHK Villa",
+        description: "Luxury 5BHK farmhouse villa on East Coast Road, Chennai. Features expansive grounds, private beach access, modern architecture, and tranquil surroundings. Perfect weekend retreat and investment property with stunning sea views.",
+        price: "55000000",
+        location: {
+          city: "Chennai",
+          state: "Tamil Nadu",
+          pincode: "603104",
+          address: "East Coast Road, Chennai",
+          coordinates: { lat: 12.7941, lng: 80.2378 }
+        },
+        propertyType: "farmhouse",
+        bedrooms: 5,
+        bathrooms: 6,
+        area: 6500,
+        amenities: ["Private Beach Access", "Large Garden", "Swimming Pool", "Security", "Parking for 4 Cars", "Guest House", "Sea View"],
+        images: [
+          "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
+          "https://images.unsplash.com/photo-1600607687644-c7171b42498b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800"
+        ],
+        listedDate: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+        status: "active",
+        pricePerSqft: "8462",
+        featured: true,
+      },
+      // Commercial Properties
+      {
+        id: "15",
+        title: "Cyber City Office Space - Commercial",
+        description: "Premium commercial office space in Cyber City, Gurgaon. Grade A office building with modern amenities, excellent connectivity, and professional environment. Perfect for IT companies and corporate offices.",
+        price: "75000000",
+        location: {
+          city: "Delhi",
+          state: "Delhi",
+          pincode: "122002",
+          address: "Cyber City, Gurgaon, Delhi NCR",
+          coordinates: { lat: 28.4955, lng: 77.0943 }
+        },
+        propertyType: "commercial",
+        bedrooms: 0,
+        bathrooms: 4,
+        area: 5000,
+        amenities: ["Grade A Building", "24/7 Security", "Power Backup", "Elevator", "Parking", "Cafeteria", "Conference Rooms"],
+        images: [
+          "https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
+          "https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800",
+          "https://images.unsplash.com/photo-1497366672149-e5e4b4d34eb3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800"
+        ],
+        listedDate: new Date(Date.now() - 9 * 24 * 60 * 60 * 1000),
+        status: "active",
+        pricePerSqft: "15000",
+        featured: true,
       }
     ];
 

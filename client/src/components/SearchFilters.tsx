@@ -109,6 +109,12 @@ export function SearchFilters({ filters, onFiltersChange, onSearch, isLoading }:
                 { value: 'house', label: 'Independent House' },
                 { value: 'villa', label: 'Villa' },
                 { value: 'plot', label: 'Plot/Land' },
+                { value: 'penthouse', label: 'Penthouse' },
+                { value: 'studio', label: 'Studio' },
+                { value: 'duplex', label: 'Duplex' },
+                { value: 'farmhouse', label: 'Farmhouse' },
+                { value: 'commercial', label: 'Commercial' },
+                { value: 'office', label: 'Office Space' },
               ].map((type) => (
                 <div key={type.value} className="flex items-center space-x-2">
                   <Checkbox

@@ -9,7 +9,7 @@ export const properties = pgTable("properties", {
   description: text("description").notNull(),
   price: decimal("price", { precision: 12, scale: 2 }).notNull(),
   location: jsonb("location").notNull(), // { city, state, pincode, address, coordinates: { lat, lng } }
-  propertyType: text("property_type").notNull(), // apartment, house, villa, plot
+  propertyType: text("property_type").notNull(), // apartment, house, villa, plot, penthouse, studio, duplex, farmhouse, commercial, office
   bedrooms: integer("bedrooms").notNull(),
   bathrooms: integer("bathrooms").notNull(),
   area: integer("area").notNull(), // in sq ft
